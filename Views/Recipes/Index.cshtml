@@ -1,0 +1,103 @@
+﻿@model IEnumerable<Book.Models.Recipe>
+
+@{
+    ViewData["Title"] = "Рецепты";
+}
+
+<h1>Каталог рецептов</h1>
+
+<!-- Форма поиска и фильтрации -->
+<div class="card mb-4">
+    <div class="card-body">
+        <form asp-action="Index" method="get" class="row g-3">
+            <div class="col-md-5">
+                <label class="form-label">Поиск по названию</label>
+                <input type="text" name="searchString" class="form-control" placeholder="Введите название рецепта..." value="@ViewBag.CurrentFilter" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Категория</label>
+                <select name="categoryId" class="form-control" asp-items="@(new SelectList(ViewBag.Categories, "IdCategory", "NameCategory", ViewBag.CategoryId))">
+                    <option value="">Все категории</option>
+                </select>
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+                <div>
+                    <button type="submit" class="btn btn-primary me-2">Применить</button>
+                    <a asp-action="Index" class="btn btn-secondary">Сброс</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Таблица рецептов -->
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead class="table-light">
+            <tr>
+                <th>
+                    <a asp-action="Index"
+                       asp-route-sortOrder="@ViewBag.TitleSortParm"
+                       asp-route-searchString="@ViewBag.CurrentFilter"
+                       asp-route-categoryId="@ViewBag.CategoryId"
+                       class="text-decoration-none text-dark">
+                        Название
+                        @if (string.IsNullOrEmpty(ViewBag.CurrentSort))
+                        {
+                            <span>▲</span>
+                        }
+                        else if (ViewBag.CurrentSort == "title_desc")
+                        {
+                            <span>▼</span>
+                        }
+                    </a>
+                </th>
+                <th>Категория</th>
+                <th>Автор</th>
+                <th>
+                    <a asp-action="Index"
+                       asp-route-sortOrder="@ViewBag.DateSortParm"
+                       asp-route-searchString="@ViewBag.CurrentFilter"
+                       asp-route-categoryId="@ViewBag.CategoryId"
+                       class="text-decoration-none text-dark">
+                        Дата создания
+                        @if (ViewBag.CurrentSort == "date")
+                        {
+                            <span>▲</span>
+                        }
+                        else if (ViewBag.CurrentSort == "date_desc")
+                        {
+                            <span>▼</span>
+                        }
+                    </a>
+                </th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.TitleRecipe</td>
+                    <td>
+                        <span class="badge bg-info">@(item.Category?.NameCategory ?? "Без категории")</span>
+                    </td>
+                    <td>@(item.Author?.NameAuthor ?? "Неизвестный автор")</td>
+                    <td>@item.DateCreate.ToString("dd.MM.yyyy")</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@item.IdRecipe" class="btn btn-sm btn-outline-info">
+                            <i class="bi bi-eye"></i> Просмотр
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        Рецепты не найдены. Попробуйте изменить параметры поиска.
+    </div>
+}

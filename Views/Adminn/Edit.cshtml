@@ -1,0 +1,82 @@
+﻿@model Book.Models.Recipe
+
+@{
+    ViewData["Title"] = "Редактирование рецепта";
+}
+
+<h2>Редактирование рецепта</h2>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<form asp-action="Edit" method="post" enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" asp-for="IdRecipe" />
+    <input type="hidden" asp-for="ImagePath" />
+    <input type="hidden" asp-for="DateCreate" />
+    <input type="hidden" asp-for="IdUser" />
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group mb-3">
+                <label asp-for="TitleRecipe" class="control-label">Название</label>
+                <input asp-for="TitleRecipe" class="form-control" />
+                <span asp-validation-for="TitleRecipe" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="DecribeRecipe" class="control-label">Описание</label>
+                <textarea asp-for="DecribeRecipe" class="form-control" rows="5"></textarea>
+                <span asp-validation-for="DecribeRecipe" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="control-label">Фото</label>
+                @if (!string.IsNullOrEmpty(Model.ImagePath))
+                {
+                    <div class="mb-2">
+                        <img src="@Model.ImagePath" alt="текущее фото" style="max-width: 200px; max-height: 200px;" />
+                    </div>
+                }
+                <input type="file" name="imageFile" class="form-control" accept="image/*" />
+                <small class="form-text text-muted">Оставьте пустым, чтобы сохранить текущее фото</small>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="IdAuthor" class="control-label">Автор</label>
+                <select asp-for="IdAuthor" class="form-control" asp-items="@(new SelectList(ViewBag.Authors, "IdAuthor", "NameAuthor"))">
+                    <option value="">Выберите автора</option>
+                </select>
+                <span asp-validation-for="IdAuthor" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="IdCategory" class="control-label">Категория</label>
+                <select asp-for="IdCategory" class="form-control" asp-items="@(new SelectList(ViewBag.Categories, "IdCategory", "NameCategory"))">
+                    <option value="">Выберите категорию</option>
+                </select>
+                <span asp-validation-for="IdCategory" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <button type="submit" class="btn btn-primary">Сохранить</button>
+                <a asp-action="Index" class="btn btn-secondary">Отмена</a>
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+<div>
+    <a asp-action="Index">Обратно к списку</a>
+</div>

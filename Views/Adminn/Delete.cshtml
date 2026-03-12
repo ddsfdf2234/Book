@@ -1,0 +1,49 @@
+﻿@model Book.Models.Recipe
+
+@{
+    ViewData["Title"] = "Удаление рецепта";
+}
+
+<h2>Удаление рецепта</h2>
+
+<div class="alert alert-danger">
+    <h4>Вы уверены, что хотите удалить этот рецепт?</h4>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">@Model.TitleRecipe</h5>
+
+        @if (!string.IsNullOrEmpty(Model.ImagePath))
+        {
+            <div class="mb-2">
+                <img src="@Model.ImagePath" alt="фото" style="max-width: 200px; max-height: 200px;" />
+            </div>
+        }
+
+        <dl class="row">
+            <dt class="col-sm-3">Описание:</dt>
+            <dd class="col-sm-9">@Model.DecribeRecipe</dd>
+
+            <dt class="col-sm-3">Автор:</dt>
+            <dd class="col-sm-9">@Model.Author?.NameAuthor</dd>
+
+            <dt class="col-sm-3">Категория:</dt>
+            <dd class="col-sm-9">@Model.Category?.NameCategory</dd>
+
+            <dt class="col-sm-3">Дата:</dt>
+            <dd class="col-sm-9">@Model.DateCreate.ToShortDateString()</dd>
+
+           
+        </dl>
+
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="IdRecipe" />
+            <button type="submit" class="btn btn-danger">Удалить</button>
+            <a asp-action="Index" class="btn btn-secondary">Отмена</a>
+        </form>
+    </div>
+</div>
+<div>
+    <a asp-action="Index">Обратно к списку</a>
+</div>

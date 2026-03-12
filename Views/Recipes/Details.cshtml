@@ -1,0 +1,72 @@
+﻿@model Book.Models.Recipe
+
+@{
+    ViewData["Title"] = Model.TitleRecipe;
+}
+
+<div class="container">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Главная</a></li>
+            <li class="breadcrumb-item"><a asp-action="Index">Рецепты</a></li>
+            <li class="breadcrumb-item active">@Model.TitleRecipe</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <div class="col-md-8">
+            <h1>@Model.TitleRecipe</h1>
+
+            <div class="mb-3">
+                <span class="badge bg-primary">@Model.Category?.NameCategory</span>
+                <span class="badge bg-secondary">Автор: @Model.Author?.NameAuthor</span>
+                <span class="badge bg-info">Добавлено: @Model.DateCreate.ToString("dd.MM.yyyy")</span>
+            </div>
+
+            @if (!string.IsNullOrEmpty(Model.ImagePath))
+            {
+                <div class="mb-4">
+                    <img src="@Model.ImagePath" alt="@Model.TitleRecipe" class="img-fluid rounded" style="max-height: 400px;" />
+                </div>
+            }
+
+            <div class="card">
+                <div class="card-header">
+                    <h5>Описание рецепта</h5>
+                </div>
+                <div class="card-body">
+                    <p class="card-text" style="white-space: pre-line;">@Model.DecribeRecipe</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Информация</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <strong>Категория:</strong><br />
+                            @Model.Category?.NameCategory
+                        </li>
+                        <li class="mb-2">
+                            <strong>Автор:</strong><br />
+                            @Model.Author?.NameAuthor
+                        </li>
+                        <li class="mb-2">
+                            <strong>Дата добавления:</strong><br />
+                            @Model.DateCreate.ToString("dd MMMM yyyy")
+                        </li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <a asp-action="Index" class="btn btn-outline-secondary w-100">
+                        ← Назад к списку
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

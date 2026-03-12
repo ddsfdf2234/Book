@@ -1,0 +1,10 @@
+﻿/* Стили для навигации */
+.navbar-nav .nav-link.active {
+    color: #0d6efd !important;
+    font-weight: bold;
+    border-bottom: 2px solid #0d6efd;
+}
+
+.navbar-nav .nav-link:hover {
+    background-color: rgba(13, 110, 253, 0.1);
+}
